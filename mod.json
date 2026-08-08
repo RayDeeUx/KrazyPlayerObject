@@ -1,0 +1,305 @@
+{
+	"geode": "5.8.1",
+	"gd": {
+		"win": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081",
+		"android": "2.2081"
+	},
+	"id": "raydeeux.krazyplayerobject",
+	"name": "KrazyPlayerObject",
+	"version": "v1.0.0",
+	"developer": "RayDeeUx",
+	"description": "Tweaks to the player icon, because I'm running out of space in KrazyPlayLayer's mod.json file.",
+	"repository": "https://codeberg.org/RayDeeUx/KrazyPlayerObject",
+	"tags": [ "joke", "cheat" ],
+	"settings": {
+		"enabled": {
+			"name": "Enabled",
+			"description": "Toggles the mod.",
+			"type": "bool",
+			"default": true
+		},
+		"miniBallOverride": {
+			"name": "When \"Default Mini Icon\" Is Enabled, Mini Ball Icon Should Use...",
+			"description": "Choose what to do with the mini ball when the \"Default Mini Icon\" vanilla setting is enabled.",
+			"type": "string",
+			"default": "Vanilla Behavior (Disabled)",
+			"one-of": [
+				"Vanilla Behavior (Disabled)",
+				"What Was Selected In Icon Kit"
+			]
+		},
+		"miniCubeOverride": {
+			"name": "When \"Default Mini Icon\" Is Enabled, Mini Cube Icon Should Use...",
+			"description": "Choose what to do with the mini cube when the \"Default Mini Icon\" vanilla setting is enabled.",
+			"type": "string",
+			"default": "Vanilla Behavior (Disabled)",
+			"one-of": [
+				"Vanilla Behavior (Disabled)",
+				"What Was Selected In Icon Kit"
+			]
+		},
+		"restoreClassicDashRotationDirection": {
+			"name": "Restore Dash Orb Rotation Direction",
+			"description": "Restores the original dash rotation direction before GD 2.207.",
+			"type": "bool",
+			"default": false
+		},
+		"halfSpeedRobotAnimOverride": {
+			"name": "Robot Run Animation For 0.5x Speed",
+			"description": "Choose the running animation you want for your robot at 0.5x speed.",
+			"type": "string",
+			"default": "run3",
+			"one-of": [ "run3", "run", "run2" ]
+			
+		},
+		"normalSpeedRobotAnimOverride": {
+			"name": "Robot Run Animation For 1x Speed",
+			"description": "Choose the running animation you want for your robot at 1x speed.",
+			"type": "string",
+			"default": "run",
+			"one-of": [ "run3", "run", "run2" ]
+			
+		},
+		"doubleSpeedRobotAnimOverride": {
+			"name": "Robot Run Animation For 2x Speed",
+			"description": "Choose the running animation you want for your robot at 2x speed.",
+			"type": "string",
+			"default": "run",
+			"one-of": [ "run3", "run", "run2" ]
+			
+		},
+		"tripleSpeedRobotAnimOverride": {
+			"name": "Robot Run Animation For 3x Speed",
+			"description": "Choose the running animation you want for your robot at 3x speed.",
+			"type": "string",
+			"default": "run2",
+			"one-of": [ "run3", "run", "run2" ]
+			
+		},
+		"quadrupleSpeedRobotAnimOverride": {
+			"name": "Robot Run Animation For 4x Speed",
+			"description": "Choose the running animation you want for your robot at 4x speed.",
+			"type": "string",
+			"default": "run2",
+			"one-of": [ "run3", "run", "run2" ]
+			
+		},
+		"halfSpeedSpiderAnimOverride": {
+			"name": "Spider Run Animation For 0.5x Speed",
+			"description": "Choose the running animation you want for your spider at 0.5x speed.",
+			"type": "string",
+			"default": "walk",
+			"one-of": [ "walk", "run", "run2" ]
+			
+		},
+		"normalSpeedSpiderAnimOverride": {
+			"name": "Spider Run Animation For 1x Speed",
+			"description": "Choose the running animation you want for your robot at 1x speed.",
+			"type": "string",
+			"default": "run",
+			"one-of": [ "walk", "run", "run2" ]
+			
+		},
+		"doubleSpeedSpiderAnimOverride": {
+			"name": "Spider Run Animation For 2x Speed",
+			"description": "Choose the running animation you want for your robot at 2x speed.",
+			"type": "string",
+			"default": "run",
+			"one-of": [ "walk", "run", "run2" ]
+			
+		},
+		"tripleSpeedSpiderAnimOverride": {
+			"name": "Spider Run Animation For 3x Speed",
+			"description": "Choose the running animation you want for your spider at 3x speed.",
+			"type": "string",
+			"default": "run2",
+			"one-of": [ "walk", "run", "run2" ]
+			
+		},
+		"quadrupleSpeedSpiderAnimOverride": {
+			"name": "Spider Run Animation For 4x Speed",
+			"description": "Choose the running animation you want for your spider at 4x speed.",
+			"type": "string",
+			"default": "run2",
+			"one-of": [ "walk", "run", "run2" ]
+			
+		},
+		"robotNeverIdle": {
+			"name": "Robot Never \"Jumps\" When Idle In Platformer",
+			"type": "bool",
+			"default": false
+		},
+		"spiderNeverIdle": {
+			"name": "Spider Never Raises Its Legs When Idle In Platformer",
+			"type": "bool",
+			"default": false
+		},
+		"useShipInPlatformer": {
+			"name": "Use Regular Ship in Platformer Mode (BETA)",
+			"description": "# <c-ff0000>***__THIS FEATURE IS A PROOF OF CONCEPT. SOME VISUALS CAN AND WILL BE INCONSISTENT WITH EXPECTED OUTCOMES UNTIL A FULL UNDERSTANDING OF THE RELEVANT SOURCE CODE IS AVAILABLE.__***</c>\n\n\n\n\n\n",
+			"type": "bool",
+			"default": false
+		},
+		"useJetpackInClassic": {
+			"name": "Use Jetpack in Classic Mode (BETA)",
+			"description": "# <c-ff0000>***__THIS FEATURE IS A PROOF OF CONCEPT. SOME VISUALS CAN AND WILL BE INCONSISTENT WITH EXPECTED OUTCOMES UNTIL A FULL UNDERSTANDING OF THE RELEVANT SOURCE CODE IS AVAILABLE.__***</c>\n\n\n\n\n\n",
+			"type": "bool",
+			"default": false
+		},
+		"pedanticRedJumpPadCircleColor": {
+			"name": "Use An Actual Shade Of Red For Red Jump Pad Circle Effect",
+			"type": "bool",
+			"default": false
+		},
+		"pedanticWavePortalCircleColor": {
+			"name": "Use An Actual Shade Of Blue For Wave Portal Circle Effect",
+			"type": "bool",
+			"default": false
+		},
+		"pedanticSpdrPortalCircleColor": {
+			"name": "Use An Actual Shade Of Purple For Spider Portal Circle Effect",
+			"type": "bool",
+			"default": false
+		},
+		"pedanticRobtPortalCircleColor": {
+			"name": "Use An Actual Shade Of Gray For Robot Portal Circle Effect",
+			"type": "bool",
+			"default": false
+		},
+		"pedanticSwngPortalCircleColor": {
+			"name": "Use An Actual Shade Of Yellow For Swing Portal Circle Effect",
+			"type": "bool",
+			"default": false
+		},
+		"waveSlidingOverride": {
+			"name": "Wave Sliding Should...",
+			"description": "Control when a wave slides on solid surfaces (does not apply to the ground or ceiling of the wave gamemode, for obvious reasons).",
+			"type": "string",
+			"default": "Use Vanilla Behavior (D Blocks)",
+			"one-of": [
+				"Use Vanilla Behavior (D Blocks)",
+				"Always Happen",
+				"Never Happen"
+			]
+		},
+		"noAutoJumpsOverride": {
+			"name": "No Auto Jumping Should...",
+			"description": "Control when auto jumping happens from gravity orbs or drop orbs.",
+			"type": "string",
+			"default": "Use Vanilla Behavior (J Blocks)",
+			"one-of": [
+				"Use Vanilla Behavior (J Blocks)",
+				"Always Happen",
+				"Never Happen"
+			]
+		},
+		"cubeHitHeadOverride": {
+			"name": "Cube Hitting Head Should...",
+			"description": "Control when the player hits its head as a cube.",
+			"type": "string",
+			"default": "Use Vanilla Behavior (H Blocks)",
+			"one-of": [
+				"Use Vanilla Behavior (H Blocks)",
+				"Always Happen",
+				"Never Happen"
+			]
+		},
+		"flipGravityOverride": {
+			"name": "Gravity Flipping Should...",
+			"description": "Control when the player flips gravity on surface contact.",
+			"type": "string",
+			"default": "Use Vanilla Behavior (F Blocks)",
+			"one-of": [
+				"Use Vanilla Behavior (F Blocks)",
+				"Always Happen",
+				"Never Happen"
+			]
+		},
+		"stopDashingOverride": {
+			"name": "Stopping Dash Orbs Should...",
+			"description": "Control when the player stops dashing.",
+			"type": "string",
+			"default": "Use Vanilla Behavior (S Blocks)",
+			"one-of": [
+				"Use Vanilla Behavior (S Blocks)",
+				"Always Happen",
+				"Never Happen"
+			]
+		},
+		"neverRepelPlayers": {
+			"name": "Never Repel Player 1 and Player 2 (Usually During Ball Duals)",
+			"type": "bool",
+			"default": false
+		},
+		"playerOneDisableControlsOverride": {
+			"name": "Never Disable Player 1 Controls",
+			"type": "bool",
+			"default": false
+		},
+		"playerTwoDisableControlsOverride": {
+			"name": "Never Disable Player 2 Controls",
+			"type": "bool",
+			"default": false
+		},
+		"playerOneEnableControlsOverride": {
+			"name": "Never Enable Player 1 Controls",
+			"type": "bool",
+			"default": false
+		},
+		"playerTwoEnableControlsOverride": {
+			"name": "Never Enable Player 2 Controls",
+			"type": "bool",
+			"default": false
+		},
+		"neverHidePlayerOne": {
+			"name": "Never Hide Player 1",
+			"type": "bool",
+			"default": false
+		},
+		"neverHidePlayerTwo": {
+			"name": "Never Hide Player 2",
+			"type": "bool",
+			"default": false
+		},
+		"lockCameraToPlayer": {
+			"name": "Lock Camera Position To Player 1 (FOREVER A WORK IN PROGRESS)",
+			"type": "bool",
+			"default": false
+		},
+		"rotateCameraToPlyr": {
+			"name": "Lock Camera Rotation To Player 1 (FOREVER A WORK IN PROGRESS)",
+			"type": "bool",
+			"default": false
+		},
+		"audioOnDeathAlwaysFalse": {
+			"name": "Always Disable \"Audio on Death\"",
+			"type": "bool",
+			"default": false
+		},
+		"noDeathSFXAlwaysFalse": {
+			"name": "Never Enable \"No Death SFX\"",
+			"type": "bool",
+			"default": false
+		},
+		"respawnTimeAlwaysZero": {
+			"name": "Never Edit Respawn Time",
+			"type": "bool",
+			"default": false
+		}
+	},
+	"resources": {
+		"sprites": [
+			"logo.png"
+		]
+	},
+	"issues": {
+		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
+		"info": "Ping me <cl>(@erymanthus)</c> in the Geode SDK Discord server's <cl>#help</c> channel if you need help. <cr>DMs are NOT accepted.</c>"
+	},
+	"links": {
+		"community": "https://discord.gg/WqZBYdBWZW",
+		"homepage": "https://discord.com/channels/822510988409831486/1206371881222144020"
+	}
+}

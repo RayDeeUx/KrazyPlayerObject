@@ -336,7 +336,7 @@ $on_mod(Loaded) {
 }
 
 class $modify(MyEffectGameObject, EffectGameObject) {
-	void triggerObject(GJBaseGameLayer* gjbgl, int p1, gd::vector<int> const* p2) {
+	void triggerObject(GJBaseGameLayer* gjbgl, int p1, std::vector<int> const* p2) {
 		if (enabled && lockCameraToPlayer && (this->m_objectID == 1913 || this->m_objectID == 1914 || this->m_objectID == 1916 || this->m_objectID == 2015 || this->m_objectID == 2016 || this->m_objectID == 2062 || this->m_objectID == 2901 || this->m_objectID == 2925)) return;
 		if (enabled && rotateCameraToPlyr && this->m_objectID == 2015) return;
 		EffectGameObject::triggerObject(gjbgl, p1, p2);
@@ -344,7 +344,7 @@ class $modify(MyEffectGameObject, EffectGameObject) {
 };
 
 class $modify(MyCameraTriggerGameObject, CameraTriggerGameObject) {
-	void triggerObject(GJBaseGameLayer* gjbgl, int p1, gd::vector<int> const* p2) {
+	void triggerObject(GJBaseGameLayer* gjbgl, int p1, std::vector<int> const* p2) {
 		if (enabled && lockCameraToPlayer && (this->m_objectID == 1913 || this->m_objectID == 1914 || this->m_objectID == 1916 || this->m_objectID == 2015 || this->m_objectID == 2016 || this->m_objectID == 2062 || this->m_objectID == 2901 || this->m_objectID == 2925)) return;
 		if (enabled && rotateCameraToPlyr && this->m_objectID == 2015) return;
 		CameraTriggerGameObject::triggerObject(gjbgl, p1, p2);
@@ -352,7 +352,7 @@ class $modify(MyCameraTriggerGameObject, CameraTriggerGameObject) {
 };
 
 class $modify(MyCCAnimatedSprite, CCAnimatedSprite) {
-	void runAnimation(gd::string animation) {
+	void runAnimation(std::string animation) {
 		if (!enabled) return CCAnimatedSprite::runAnimation(animation);
 
 		GJBaseGameLayer* gjbgl = GJBaseGameLayer::get();
@@ -423,7 +423,7 @@ bool insideTouchedObjectP1 = false;
 bool insideTouchedObjectP2 = false;
 
 class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
-	void collisionCheckObjects(PlayerObject* player, gd::vector<GameObject*>* objs, int apparentlyNeededForTheForLoopToAvoidCrashing, float v1) {
+	void collisionCheckObjects(PlayerObject* player, std::vector<GameObject*>* objs, int apparentlyNeededForTheForLoopToAvoidCrashing, float v1) {
 		insideTouchedObjectP1 = enabled && player && this->m_player1 && player == this->m_player1;
 		insideTouchedObjectP2 = enabled && player && this->m_player2 && player == this->m_player2;
 		GJBaseGameLayer::collisionCheckObjects(player, objs, apparentlyNeededForTheForLoopToAvoidCrashing, v1);
@@ -456,43 +456,43 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 		m_gameState.m_cameraZoom = 1;
 		m_gameState.m_isFreeMode = true;
 		this->m_freezeStartCamera = false;
-		m_gameState.m_targetCameraZoom = 1;
-		m_gameState.m_unkPoint1 = CCPoint{0, 0};
-		m_gameState.m_unkPoint2 = CCPoint{0, 0};
-		m_gameState.m_unkPoint3 = CCPoint{0, 0};
-		m_gameState.m_unkPoint4 = CCPoint{0, 0};
-		m_gameState.m_unkPoint5 = CCPoint{0, 0};
-		m_gameState.m_unkPoint6 = CCPoint{0, 0};
-		m_gameState.m_unkPoint7 = CCPoint{0, 0};
-		m_gameState.m_unkPoint8 = CCPoint{0, 0};
-		m_gameState.m_unkPoint9 = CCPoint{0, 0};
-		m_gameState.m_unkPoint10 = CCPoint{0, 0};
-		m_gameState.m_unkPoint11 = CCPoint{0, 0};
-		m_gameState.m_unkPoint12 = CCPoint{0, 0};
-		m_gameState.m_unkPoint13 = CCPoint{0, 0};
-		m_gameState.m_unkPoint14 = CCPoint{0, 0};
-		m_gameState.m_unkPoint15 = CCPoint{0, 0};
-		m_gameState.m_unkPoint16 = CCPoint{0, 0};
-		m_gameState.m_unkPoint17 = CCPoint{0, 0};
-		m_gameState.m_unkPoint18 = CCPoint{0, 0};
-		m_gameState.m_unkPoint19 = CCPoint{0, 0};
-		m_gameState.m_unkPoint20 = CCPoint{0, 0};
-		m_gameState.m_unkPoint21 = CCPoint{0, 0};
-		m_gameState.m_unkPoint22 = CCPoint{0, 0};
-		m_gameState.m_unkPoint23 = CCPoint{0, 0};
-		m_gameState.m_unkPoint24 = CCPoint{0, 0};
+		m_gameState.m_targetCameraZoom = 1.f;
+		m_gameState.m_cameraOffsetTarget = CCPoint{0, 0};
+		m_gameState.m_lastCameraTarget = CCPoint{0, 0};
+		m_gameState.m_lastCameraOffset = CCPoint{0, 0};
+		m_gameState.m_cameraDeltaPosition = CCPoint{0, 0};
+		m_gameState.m_staticCameraStart = CCPoint{0, 0};
+		m_gameState.m_staticCameraTarget = CCPoint{0, 0};
+		m_gameState.m_staticExitOffset = CCPoint{0, 0};
+		m_gameState.m_appliedStaticExitOffset = CCPoint{0, 0};
+		m_gameState.m_staticStartVelocity = CCPoint{0, 0};
+		m_gameState.m_staticCameraDuration = CCPoint{0, 0};
+		m_gameState.m_staticTransitionProgress = CCPoint{0, 0};
+		m_gameState.m_lastStaticTransitionProgress = CCPoint{0, 0};
+		m_gameState.m_staticFollowEasing = CCPoint{0, 0};
+		m_gameState.m_staticFollowGroup = CCPoint{0, 0};
+		m_gameState.m_staticFollow = CCPoint{0, 0};
+		m_gameState.m_staticCameraActive = CCPoint{0, 0};
+		m_gameState.m_staticExitPending = CCPoint{0, 0};
+		m_gameState.m_staticExitDuration = CCPoint{0, 0};
+		m_gameState.m_staticExitEasing = CCPoint{0, 0};
+		m_gameState.m_staticSmoothVelocity = CCPoint{0, 0};
+		m_gameState.m_staticSmoothVelocityMod = CCPoint{0, 0};
+		m_gameState.m_staticExitStartOffset = CCPoint{0, 0};
 		m_gameState.m_unkPoint25 = CCPoint{0, 0};
-		m_gameState.m_unkPoint26 = CCPoint{0, 0};
-		m_gameState.m_unkPoint27 = CCPoint{0, 0};
-		m_gameState.m_unkPoint28 = CCPoint{0, 0};
+		m_gameState.m_internalCameraOffset = CCPoint{0, -140};
+		/*
+		m_gameState.m_internalCameraOffsetTarget = CCPoint{0, 0};
+		m_gameState.m_lastInternalCameraOffsetTarget = CCPoint{0, 0};
+		*/
 		m_gameState.m_unkPoint29 = CCPoint{0, 0};
-		m_gameState.m_unkPoint30 = CCPoint{0, 0};
-		m_gameState.m_unkPoint32 = CCPoint{0, 0};
-		m_gameState.m_unkPoint34 = CCPoint{0, 0};
+		m_gameState.m_snapInternalCameraOffset = CCPoint{0, 0};
+		m_gameState.m_lastCameraEase = CCPoint{0, 0};
 		m_gameState.m_cameraShakeEnabled = false;
 		this->m_cameraUnzoomedHeightOffset = -140;
 		m_gameState.m_cameraOffset = CCPoint{0, -140};
-		m_gameState.m_cameraPosition = m_player1->m_position;
+		m_gameState.m_cameraPosition = this->m_player1->m_position;
+		m_gameState.m_cameraShakeOffset = CCPoint{0, 0};
 		m_gameState.m_cameraAngle = rotateCameraToPlyr ? m_player1->getRotation() : 0;
 		m_gameState.m_targetCameraAngle = rotateCameraToPlyr ? m_player1->getRotation() : 0;
 	}
@@ -502,13 +502,13 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 		MyGJBaseGameLayer::fuckTheCamera();
 	}
 	void processOptionsTrigger(GameOptionsTrigger* trigger) {
-		if (enabled && audioOnDeathAlwaysFalse) m_gameState.m_unkBool22 = false;
-		if (enabled && noDeathSFXAlwaysFalse) m_gameState.m_unkBool26 = false;
-		if (enabled && respawnTimeAlwaysZero) m_gameState.m_unkUint14 = 0.f;
+		if (enabled && audioOnDeathAlwaysFalse) m_gameState.m_audioOnDeath = false;
+		if (enabled && noDeathSFXAlwaysFalse) m_gameState.m_noDeathSFX = false;
+		if (enabled && respawnTimeAlwaysZero) m_gameState.m_respawnTime = 0.f;
 		GJBaseGameLayer::processOptionsTrigger(trigger);
-		if (enabled && audioOnDeathAlwaysFalse) m_gameState.m_unkBool22 = false;
-		if (enabled && noDeathSFXAlwaysFalse) m_gameState.m_unkBool26 = false;
-		if (enabled && respawnTimeAlwaysZero) m_gameState.m_unkUint14 = 0.f;
+		if (enabled && audioOnDeathAlwaysFalse) m_gameState.m_audioOnDeath = false;
+		if (enabled && noDeathSFXAlwaysFalse) m_gameState.m_noDeathSFX = false;
+		if (enabled && respawnTimeAlwaysZero) m_gameState.m_respawnTime = 0.f;
 	}
 };
 

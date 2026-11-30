@@ -480,7 +480,7 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 		m_gameState.m_staticSmoothVelocityMod = CCPoint{0, 0};
 		m_gameState.m_staticExitStartOffset = CCPoint{0, 0};
 		m_gameState.m_unkPoint25 = CCPoint{0, 0};
-		m_gameState.m_internalCameraOffset = CCPoint{0, -140};
+		m_gameState.m_internalCameraOffset = CCPoint{0, CCDirector::get()->getWinSize().height / -2.f};
 		/*
 		m_gameState.m_internalCameraOffsetTarget = CCPoint{0, 0};
 		m_gameState.m_lastInternalCameraOffsetTarget = CCPoint{0, 0};
@@ -489,8 +489,8 @@ class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
 		m_gameState.m_snapInternalCameraOffset = CCPoint{0, 0};
 		m_gameState.m_lastCameraEase = CCPoint{0, 0};
 		m_gameState.m_cameraShakeEnabled = false;
-		this->m_cameraUnzoomedHeightOffset = -140;
-		m_gameState.m_cameraOffset = CCPoint{0, -140};
+		this->m_cameraUnzoomedHeightOffset = 0.f;
+		m_gameState.m_cameraOffset = CCPoint{0, CCDirector::get()->getWinSize().height / -2.f};
 		m_gameState.m_cameraPosition = this->m_player1->m_position;
 		m_gameState.m_cameraShakeOffset = CCPoint{0, 0};
 		m_gameState.m_cameraAngle = rotateCameraToPlyr ? m_player1->getRotation() : 0;
